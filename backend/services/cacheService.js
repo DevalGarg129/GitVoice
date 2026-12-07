@@ -1,9 +1,15 @@
 const NodeCache = require("node-cache");
 
-// TTL: 30 minutes for repo data, 1 hour for AI analysis
-const repoCache = new NodeCache({ stdTTL: 1800, checkperiod: 300 });
-const aiCache = new NodeCache({ stdTTL: 3600, checkperiod: 300 });
+const repoCache = new NodeCache({ stdTTL: 300, checkperiod: 60 });
+const aiCache = new NodeCache({ stdTTL: 900, checkperiod: 120 });
 
-const getCacheKey = (type, ...parts) => `${type}:${parts.join(":")}`;
+const getCacheKey = (...parts) =>
+  parts
+    .map((part) =>
+      String(part ?? "")
+        .trim()
+        .toLowerCase(),
+    )
+    .join(":");
 
 module.exports = { repoCache, aiCache, getCacheKey };

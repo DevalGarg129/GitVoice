@@ -6,15 +6,16 @@ const { GoogleGenerativeAI } = require("@google/generative-ai");
 const getGemini = () => {
   const apiKey = process.env.GEMINI_API_KEY;
 
-  console.log(
-    "Using Gemini Key:",
-    apiKey ? `${apiKey.substring(0, 8)}...${apiKey.slice(-4)}` : "NOT FOUND"
-  );
+  if (!apiKey) {
+    throw new Error(
+      "GEMINI_API_KEY is missing. Add a valid Gemini API key to backend/.env."
+    );
+  }
 
   const genAI = new GoogleGenerativeAI(apiKey);
 
   return genAI.getGenerativeModel({
-    model: "gemini-2.5-flash",
+    model: process.env.GEMINI_MODEL || "gemini-3.8-flash",
   });
 };
 

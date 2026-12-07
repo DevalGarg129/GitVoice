@@ -60,8 +60,17 @@ Open **http://localhost:5173**
 MONGO_URI=mongodb://localhost:27017/gitvoice   # Optional — disables history if not set
 PORT=5000
 GEMINI_API_KEY=your_gemini_api_key
+GITHUB_TOKEN=your_github_personal_access_token  # Optional — improves rate limits; access private repos if authorized
 CLIENT_URL=http://localhost:5173
 ```
+
+GitVoice uses the GitHub REST API to retrieve repository details, languages,
+contributors, commits, open issues, releases, file contents, and the repository
+file tree. Public repositories can be analyzed without a token. Set
+`GITHUB_TOKEN` to authenticate requests, increase the available API rate limit,
+or access private repositories your token is authorized to read. Keep the token
+secret and never commit `.env` to source control. The repository endpoints also
+accept an optional `githubToken` in the request body.
 
 ### Frontend (`frontend/.env`)
 ```
