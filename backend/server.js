@@ -44,12 +44,13 @@ app.use("/api/repo", require("./routes/repoRoutes"));
 app.use("/api/file", require("./routes/fileRoutes"));
 app.use("/api/chat", require("./routes/chatRoutes"));
 app.use("/api/history", require("./routes/historyRoutes"));
+app.use("/api/users", require("./routes/user.routes.js"));
 
 // Code review routes
 app.use("/api/code-review", codeReviewRoutes);
 
 // Repository review routes
-app.use("/api/repository-review", repositoryReviewRoutes);
+app.use("/api/repository-review", protect, repositoryReviewRoutes);
 
 // Protected pull request review routes
 app.use("/api/pull-request-review", protect, pullRequestReviewRoutes);

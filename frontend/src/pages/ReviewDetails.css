@@ -1,0 +1,268 @@
+
+.review-details-page {
+    min-height: 100vh;
+    padding: 32px;
+    background: #0b1120;
+    color: #e5e7eb;
+    font-family: Inter, system-ui, sans-serif;
+}
+
+.back-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    color: #93c5fd;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+.review-details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.review-type {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #818cf8;
+}
+
+.review-details-header h1 {
+    font-size: 29px;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.review-details-header p {
+    color: #94a3b8;
+    max-width: 750px;
+    line-height: 1.6;
+}
+
+.review-overview {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.review-overview div {
+    background: #111c30;
+    border: 1px solid #25344d;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.review-overview h2 {
+    font-size: 27px;
+    margin: 0 0 8px;
+}
+
+.review-overview span {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.github-review-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 15px;
+    margin-bottom: 28px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: #bfdbfe;
+    text-decoration: none;
+}
+
+.findings-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.findings-heading span {
+    color: #94a3b8;
+}
+
+.finding-card {
+    background: #111c30;
+    border: 1px solid #25344d;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 16px;
+}
+
+.finding-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.finding-header h3 {
+    margin: 0 0 12px;
+    font-size: 18px;
+}
+
+.finding-meta,
+.finding-file {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.severity-badge {
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.severity-critical {
+    color: #fca5a5;
+    background: #7f1d1d;
+}
+
+.severity-high {
+    color: #fdba74;
+    background: #7c2d12;
+}
+
+.severity-medium {
+    color: #fde68a;
+    background: #713f12;
+}
+
+.severity-low {
+    color: #86efac;
+    background: #14532d;
+}
+
+.severity-info {
+    color: #bfdbfe;
+    background: #1e3a8a;
+}
+
+.finding-file {
+    margin: 18px 0;
+    padding: 11px;
+    background: #0b1120;
+    border-radius: 7px;
+}
+
+.finding-section {
+    margin-top: 18px;
+}
+
+.finding-section h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.finding-section p {
+    color: #cbd5e1;
+    line-height: 1.65;
+    white-space: pre-wrap;
+}
+
+.review-code-block {
+    overflow: hidden;
+    margin-top: 18px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+}
+
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    background: #1e293b;
+}
+
+.code-header button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.review-code-block pre {
+    overflow-x: auto;
+    padding: 16px;
+    background: #080e1b;
+    color: #a7f3d0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.review-file-list {
+    margin-top: 28px;
+    padding: 20px;
+    border: 1px solid #25344d;
+    border-radius: 12px;
+    background: #111c30;
+}
+
+.review-file-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid #25344d;
+    overflow-wrap: anywhere;
+}
+
+.review-file-row:last-child {
+    border-bottom: none;
+}
+
+.review-file-row span:last-child {
+    color: #94a3b8;
+    white-space: nowrap;
+}
+
+.no-findings {
+    color: #94a3b8;
+    padding: 25px;
+    background: #111c30;
+    border-radius: 10px;
+}
+
+.review-loading {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: #0b1120;
+    color: white;
+}
+
+@media (max-width: 700px) {
+    .review-details-page {
+        padding: 18px;
+    }
+
+    .review-overview {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .review-details-header {
+        flex-direction: column;
+    }
+}

@@ -32,7 +32,9 @@ const LOADING_MSGS = [
 export default function AnalyzePage() {
   const [searchParams] = useSearchParams();
   const [url, setUrl] = useState(searchParams.get("url") || "");
-  const [githubToken, setGithubToken] = useState(() => localStorage.getItem("gv-token") || "");
+  const [githubToken, setGithubToken] = useState(
+    () => localStorage.getItem("gv-token") || "",
+  );
   const [loading, setLoading] = useState(false);
   const [loadingMsg, setLoadingMsg] = useState("");
   const [data, setData] = useState(null);
@@ -56,7 +58,10 @@ export default function AnalyzePage() {
 
   const handleAnalyze = async (repoUrl, token) => {
     const finalUrl = repoUrl || url;
-    if (!finalUrl.trim()) { toast.error("Please enter a GitHub URL"); return; }
+    if (!finalUrl.trim()) {
+      toast.error("Please enter a GitHub URL");
+      return;
+    }
 
     setLoading(true);
     setData(null);
@@ -115,7 +120,10 @@ export default function AnalyzePage() {
 
   const handleSpeak = () => {
     if (!data) return;
-    if (speaking) { stop(); return; }
+    if (speaking) {
+      stop();
+      return;
+    }
     const r = data.repoData;
     const text = `${r.name} by ${r.owner?.login}. ${r.description || "No description."}. Stars: ${r.stargazers_count}. Forks: ${r.forks_count}. Primary language: ${r.language || "unknown"}. Open issues: ${r.open_issues_count}.`;
     speak(text);
@@ -125,21 +133,46 @@ export default function AnalyzePage() {
     if (!data) return null;
     const { repoData, langBreakdown, contribs, commits, issues } = data;
     switch (activeTab) {
-      case "overview":     return <OverviewTab repoData={repoData} />;
-      case "summary":      return <SummaryTab url={url} githubToken={githubToken} repoData={repoData} onSummaryLoad={setSummary} />;
-      case "stack":        return <StackTab url={url} githubToken={githubToken} />;
-      case "languages":    return <LanguagesTab langBreakdown={langBreakdown} />;
-      case "contributors": return <ContributorsTab contribs={contribs} />;
-      case "commits":      return <CommitsTab commits={commits} />;
-      case "issues":       return <IssuesTab issues={issues} repoData={repoData} />;
-      case "tree":         return <TreeTab url={url} githubToken={githubToken} repoData={repoData} />;
-      case "chat":         return <ChatTab repoData={repoData} summary={summary} />;
-      default:             return null;
+      case "overview":
+        return <OverviewTab repoData={repoData} />;
+      case "summary":
+        return (
+          <SummaryTab
+            url={url}
+            githubToken={githubToken}
+            repoData={repoData}
+            onSummaryLoad={setSummary}
+          />
+        );
+      case "stack":
+        return <StackTab url={url} githubToken={githubToken} />;
+      case "languages":
+        return <LanguagesTab langBreakdown={langBreakdown} />;
+      case "contributors":
+        return <ContributorsTab contribs={contribs} />;
+      case "commits":
+        return <CommitsTab commits={commits} />;
+      case "issues":
+        return <IssuesTab issues={issues} repoData={repoData} />;
+      case "tree":
+        return (
+          <TreeTab url={url} githubToken={githubToken} repoData={repoData} />
+        );
+      case "chat":
+        return <ChatTab repoData={repoData} summary={summary} />;
+      default:
+        return null;
     }
   };
 
   return (
-    <div style={{ minHeight: "100vh", background: "var(--bg)", color: "var(--text)" }}>
+    <div
+      style={{
+        minHeight: "100vh",
+        background: "var(--bg)",
+        color: "var(--text)",
+      }}
+    >
       <Navbar
         repoData={data?.repoData}
         onCopy={handleCopy}
@@ -152,7 +185,10 @@ export default function AnalyzePage() {
         {/* Search */}
         <div style={{ marginBottom: 28 }}>
           <SearchBar
-            onAnalyze={(u, t) => { setUrl(u); handleAnalyze(u, t); }}
+            onAnalyze={(u, t) => {
+              setUrl(u);
+              handleAnalyze(u, t);
+            }}
             loading={loading}
             loadingMsg={loadingMsg}
           />
@@ -169,10 +205,25 @@ export default function AnalyzePage() {
             {renderTab()}
 
             {/* Footer */}
-            <div style={{ marginTop: 16, display: "flex", gap: 8, justifyContent: "flex-end", color: "var(--text3)", fontSize: 11, alignItems: "center" }}>
+            <div
+              style={{
+                marginTop: 16,
+                display: "flex",
+                gap: 8,
+                justifyContent: "flex-end",
+                color: "var(--text3)",
+                fontSize: 11,
+                alignItems: "center",
+              }}
+            >
               <span>Data from GitHub API</span>
               <span>·</span>
-              <a href={data.repoData.html_url} target="_blank" rel="noreferrer" style={{ color: "var(--accent)" }}>
+              <a
+                href={data.repoData.html_url}
+                target="_blank"
+                rel="noreferrer"
+                style={{ color: "var(--accent)" }}
+              >
                 View on GitHub ↗
               </a>
             </div>
@@ -181,13 +232,24 @@ export default function AnalyzePage() {
 
         {/* Empty state */}
         {!data && !loading && (
-          <div className="fade-up" style={{ textAlign: "center", padding: "56px 20px" }}>
+          <div
+            className="fade-up"
+            style={{ textAlign: "center", padding: "56px 20px" }}
+          >
             <div style={{ fontSize: 64, marginBottom: 16 }}>🔍</div>
-            <h2 style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: 22, marginBottom: 10 }}>
+            <h2
+              style={{
+                fontFamily: "'Syne', sans-serif",
+                fontWeight: 700,
+                fontSize: 22,
+                marginBottom: 10,
+              }}
+            >
               Enter a GitHub URL to get started
             </h2>
             <p style={{ color: "var(--text2)", fontSize: 14 }}>
-              Supports any public repository. Add a GitHub token for private repos or to avoid rate limits.
+              Supports any public repository. Add a GitHub token for private
+              repos or to avoid rate limits.
             </p>
           </div>
         )}
