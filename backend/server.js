@@ -8,16 +8,6 @@ dotenv.config();
 
 const connectDB = require("./config/db");
 
-// Existing routes
-const codeReviewRoutes = require("./routes/codeReview.routes.js");
-const repositoryReviewRoutes = require("./routes/repositoryReview.routes.js");
-const pullRequestReviewRoutes = require("./routes/pullRequestReview.routes.js");
-const publishReviewRoutes = require("./routes/publishReview.routes.js");
-const reviewHistoryRoutes = require("./routes/reviewHistory.routes.js");
-
-// Authentication middleware
-const { protect } = require("./middleware/auth.middleware.js");
-
 // Existing application
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -45,21 +35,6 @@ app.use("/api/file", require("./routes/fileRoutes"));
 app.use("/api/chat", require("./routes/chatRoutes"));
 app.use("/api/history", require("./routes/historyRoutes"));
 app.use("/api/users", require("./routes/user.routes.js"));
-
-// Code review routes
-app.use("/api/code-review", codeReviewRoutes);
-
-// Repository review routes
-app.use("/api/repository-review", protect, repositoryReviewRoutes);
-
-// Protected pull request review routes
-app.use("/api/pull-request-review", protect, pullRequestReviewRoutes);
-
-// Protected GitHub publishing routes
-app.use("/api/publish-review", protect, publishReviewRoutes);
-
-// Protected review history routes
-app.use("/api/reviews", protect, reviewHistoryRoutes);
 
 // Health check
 app.get("/api/health", (req, res) => {

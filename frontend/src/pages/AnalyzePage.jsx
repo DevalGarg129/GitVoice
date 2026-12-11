@@ -4,21 +4,21 @@ import toast from "react-hot-toast";
 import { analyzeRepo } from "../services/api";
 import { useVoice } from "../hooks/useVoice";
 
-import Navbar from "../components/Navbar";
-import SearchBar from "../components/SearchBar";
-import RepoHeader from "../components/RepoHeader";
-import StatCards from "../components/StatCards";
-import Tabs from "../components/Tabs";
-import OverviewTab from "../components/OverviewTab";
-import SummaryTab from "../components/SummaryTab";
-import StackTab from "../components/StackTab";
-import LanguagesTab from "../components/LanguagesTab";
-import ContributorsTab from "../components/ContributorsTab";
-import CommitsTab from "../components/CommitsTab";
-import IssuesTab from "../components/IssuesTab";
-import TreeTab from "../components/TreeTab";
-import ChatTab from "../components/ChatTab";
-import HistorySidebar from "../components/HistorySidebar";
+import Navbar from "../components/analyzer/Navbar";
+import SearchBar from "../components/analyzer/SearchBar";
+import RepoHeader from "../components/analyzer/RepoHeader";
+import StatCards from "../components/analyzer/StatCards";
+import Tabs from "../components/analyzer/Tabs";
+import OverviewTab from "../components/analyzer/OverviewTab";
+import SummaryTab from "../components/analyzer/SummaryTab";
+import StackTab from "../components/analyzer/StackTab";
+import LanguagesTab from "../components/analyzer/LanguagesTab";
+import ContributorsTab from "../components/analyzer/ContributorsTab";
+import CommitsTab from "../components/analyzer/CommitsTab";
+import IssuesTab from "../components/analyzer/IssuesTab";
+import TreeTab from "../components/analyzer/TreeTab";
+import ChatTab from "../components/analyzer/ChatTab";
+import HistorySidebar from "../components/analyzer/HistorySidebar";
 
 const LOADING_MSGS = [
   "Cloning repo in my brain…",
